@@ -1,0 +1,105 @@
+Font 'default' does not have a glyph for '\u2212' [U+2212], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u2212' [U+2212], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u2212' [U+2212], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u2212' [U+2212], substituting with a dummy symbol.
+[compare_all] device=cuda, torch=2.6.0+cu124
+
+=== [UNet3D] family=cnn kind=standard ===
+    [UNet3D] epoch 1/2  train_loss=0.7091
+    [UNet3D] epoch 2/2  train_loss=0.6470
+  → {'method': 'UNet3D', 'family': 'cnn', 'params(M)': 0.34, 'train(s)': 0.45, 'infer(s)': 0.016, 'epochs': 2, 'dice': 0.6531, 'iou': 0.4877, 'boundary_f1': 0.7082, 'hd95': 12.1563, 'notes': '经典3D U-Net (Cicek 2016)。3层encoder-decoder + skip。'}
+
+=== [AttentionUNet] family=cnn kind=standard ===
+    [AttentionUNet] epoch 1/2  train_loss=0.7549
+    [AttentionUNet] epoch 2/2  train_loss=0.6917
+  → {'method': 'AttentionUNet', 'family': 'cnn', 'params(M)': 0.341, 'train(s)': 0.14, 'infer(s)': 0.013, 'epochs': 2, 'dice': 0.1472, 'iou': 0.0796, 'boundary_f1': 0.1569, 'hd95': 15.1697, 'notes': 'U-Net + attention gate on skip (Oktay 2018)。对小病灶友好。'}
+
+=== [ResidualUNet] family=cnn kind=standard ===
+    [ResidualUNet] epoch 1/2  train_loss=0.8974
+    [ResidualUNet] epoch 2/2  train_loss=0.7771
+  → {'method': 'ResidualUNet', 'family': 'cnn', 'params(M)': 0.345, 'train(s)': 0.12, 'infer(s)': 0.014, 'epochs': 2, 'dice': 0.4597, 'iou': 0.3, 'boundary_f1': 0.2428, 'hd95': 18.0397, 'notes': 'nnU-Net 风格 residual encoder-decoder。conv 内加 shortcut。'}
+
+=== [VNet] family=cnn kind=standard ===
+    [VNet] epoch 1/2  train_loss=0.6660
+    [VNet] epoch 2/2  train_loss=0.5631
+  → {'method': 'VNet', 'family': 'cnn', 'params(M)': 1.775, 'train(s)': 0.74, 'infer(s)': 0.016, 'epochs': 2, 'dice': 0.4257, 'iou': 0.271, 'boundary_f1': 0.5147, 'hd95': 14.4937, 'notes': 'V-Net (Milletari 2016)。level 内 residual，PReLU 激活。'}
+
+=== [UNet++] family=cnn kind=standard ===
+    [UNet++] epoch 1/2  train_loss=0.7293
+    [UNet++] epoch 2/2  train_loss=0.6546
+  → {'method': 'UNet++', 'family': 'cnn', 'params(M)': 0.389, 'train(s)': 0.2, 'infer(s)': 0.014, 'epochs': 2, 'dice': 0.7137, 'iou': 0.5581, 'boundary_f1': 0.7785, 'hd95': 12.3875, 'notes': 'UNet++ (Zhou 2018) 嵌套 dense skip。桥接编解码语义 gap。'}
+
+=== [MedNeXt] family=cnn kind=standard ===
+    [MedNeXt] epoch 1/2  train_loss=0.7467
+    [MedNeXt] epoch 2/2  train_loss=0.6292
+  → {'method': 'MedNeXt', 'family': 'cnn', 'params(M)': 0.124, 'train(s)': 0.28, 'infer(s)': 0.005, 'epochs': 2, 'dice': 0.0, 'iou': 0.0, 'boundary_f1': 0.0, 'hd95': nan, 'notes': 'ConvNeXt-in-3D + inverted bottleneck (Roy 2023)。参数少 / 表达强。'}
+
+=== [nnU-Net] family=cnn kind=custom ===
+    [nnU-Net] epoch 1/2  loss=1.4275
+    [nnU-Net] epoch 2/2  loss=1.3251
+  → {'method': 'nnU-Net', 'family': 'cnn', 'params(M)': 0.34, 'train(s)': 0.15, 'infer(s)': 0.021, 'epochs': 2, 'dice': 0.5668, 'iou': 0.3983, 'boundary_f1': 0.653, 'hd95': 2.1696, 'notes': 'nnU-Net (Isensee 2020) 核心：数据自适配 + residual + deep supervision。'}
+
+=== [TransUNet3D] family=transformer kind=standard ===
+    [TransUNet3D] epoch 1/2  train_loss=0.7541
+    [TransUNet3D] epoch 2/2  train_loss=0.6972
+  → {'method': 'TransUNet3D', 'family': 'transformer', 'params(M)': 0.428, 'train(s)': 0.16, 'infer(s)': 0.019, 'epochs': 2, 'dice': 0.5939, 'iou': 0.4243, 'boundary_f1': 0.6208, 'hd95': 11.7705, 'notes': 'CNN 编码 + 瓶颈 ViT + CNN 解码。局部特征做完 patch 化后跑 self-attn。'}
+
+=== [UNETR] family=transformer kind=standard ===
+    [UNETR] epoch 1/2  train_loss=0.8416
+    [UNETR] epoch 2/2  train_loss=0.8028
+  → {'method': 'UNETR', 'family': 'transformer', 'params(M)': 0.958, 'train(s)': 11.84, 'infer(s)': 0.103, 'epochs': 2, 'dice': 0.0, 'iou': 0.0, 'boundary_f1': 0.0, 'hd95': nan, 'notes': '纯 ViT encoder + 多层 skip；CNN decoder 融合。MONAI 主打模型。'}
+
+=== [SwinUNETR] family=transformer kind=standard ===
+    [SwinUNETR] epoch 1/2  train_loss=0.6907
+    [SwinUNETR] epoch 2/2  train_loss=0.6264
+  → {'method': 'SwinUNETR', 'family': 'transformer', 'params(M)': 0.2, 'train(s)': 0.32, 'infer(s)': 0.016, 'epochs': 2, 'dice': 0.7046, 'iou': 0.5444, 'boundary_f1': 0.8112, 'hd95': 12.6143, 'notes': 'Swin 层级 encoder（window + shifted-window attention）+ CNN decoder。'}
+
+=== [SegFormer3D] family=transformer kind=standard ===
+    [SegFormer3D] epoch 1/2  train_loss=0.6820
+    [SegFormer3D] epoch 2/2  train_loss=0.5985
+  → {'method': 'SegFormer3D', 'family': 'transformer', 'params(M)': 0.102, 'train(s)': 0.15, 'infer(s)': 0.004, 'epochs': 2, 'dice': 0.0, 'iou': 0.0, 'boundary_f1': 0.0, 'hd95': nan, 'notes': 'MiT 层级 + 全 MLP decoder。SR-attention 降复杂度。'}
+
+=== [U-Mamba] family=mamba kind=standard ===
+    [U-Mamba] epoch 1/2  train_loss=0.7335
+    [U-Mamba] epoch 2/2  train_loss=0.6395
+  → {'method': 'U-Mamba', 'family': 'mamba', 'params(M)': 0.368, 'train(s)': 12.88, 'infer(s)': 0.138, 'epochs': 2, 'dice': 0.7929, 'iou': 0.6571, 'boundary_f1': 0.8754, 'hd95': 13.0119, 'notes': 'U-Net + 瓶颈 Bi-Mamba (Ma 2024)。线性复杂度替代 attention。'}
+
+=== [SegMamba] family=mamba kind=standard ===
+    [SegMamba] epoch 1/2  train_loss=0.6775
+    [SegMamba] epoch 2/2  train_loss=0.6212
+  → {'method': 'SegMamba', 'family': 'mamba', 'params(M)': 0.275, 'train(s)': 4.5, 'infer(s)': 0.088, 'epochs': 2, 'dice': 0.642, 'iou': 0.4746, 'boundary_f1': 0.7194, 'hd95': 12.1158, 'notes': '多尺度 encoder + Tri-orientated Mamba (TOM)。3D 专属方向融合。'}
+
+=== [Mamba-UNet] family=mamba kind=standard ===
+    [Mamba-UNet] epoch 1/2  train_loss=0.8259
+    [Mamba-UNet] epoch 2/2  train_loss=0.7394
+  → {'method': 'Mamba-UNet', 'family': 'mamba', 'params(M)': 0.188, 'train(s)': 13.61, 'infer(s)': 0.142, 'epochs': 2, 'dice': 0.5073, 'iou': 0.3413, 'boundary_f1': 0.3491, 'hd95': 6.107, 'notes': '全 Mamba 编解码骨架 (Wang 2024)，替代 conv 的建模主干。'}
+
+=== [StarDist3D] family=classical kind=custom ===
+    [StarDist3D] epoch 1/2  loss=0.4560
+    [StarDist3D] epoch 2/2  loss=0.3454
+  → {'method': 'StarDist3D', 'family': 'classical', 'params(M)': 0.34, 'train(s)': 0.2, 'infer(s)': 0.017, 'epochs': 2, 'dice': 0.6949, 'iou': 0.5342, 'boundary_f1': 0.7794, 'hd95': 12.6935, 'notes': "对每个体素回归'到最近背景的距离'（简化：不含 rays）。分水岭思路的可微版。"}
+
+=== [Cellpose3D] family=classical kind=custom ===
+    [Cellpose3D] epoch 1/2  loss=1.5772
+    [Cellpose3D] epoch 2/2  loss=0.8388
+  → {'method': 'Cellpose3D', 'family': 'classical', 'params(M)': 0.34, 'train(s)': 0.17, 'infer(s)': 0.013, 'epochs': 2, 'dice': 0.1297, 'iou': 0.0694, 'boundary_f1': 0.1772, 'hd95': 18.9359, 'notes': '回归指向实例中心的 3D 向量场（Stringer 2021）。跟踪流场合并像素。'}
+
+=== [MedSAM-3D] family=prompt kind=prompt-bbox ===
+    [MedSAM-3D] epoch 1/2  train_loss=0.8813
+    [MedSAM-3D] epoch 2/2  train_loss=0.8590
+  → {'method': 'MedSAM-3D', 'family': 'prompt', 'params(M)': 0.105, 'train(s)': 0.51, 'infer(s)': 0.031, 'epochs': 2, 'dice': 0.0251, 'iou': 0.0127, 'boundary_f1': 0.0533, 'hd95': 18.501, 'notes': 'SAM 风格：ViT encoder + prompt(bbox) 通道；prompt-conditioned mask 解码。'}
+
+=== [nnInteractive] family=prompt kind=prompt-point ===
+    [nnInteractive] epoch 1/2  train_loss=0.7647
+    [nnInteractive] epoch 2/2  train_loss=0.6928
+  → {'method': 'nnInteractive', 'family': 'prompt', 'params(M)': 0.34, 'train(s)': 0.12, 'infer(s)': 0.014, 'epochs': 2, 'dice': 0.5396, 'iou': 0.371, 'boundary_f1': 0.3938, 'hd95': 11.5301, 'notes': '点击式交互分割（Isensee 2025）。输入 image + click Gaussian channel。'}
+
+=== [GaussianSplat] family=hybrid kind=custom ===
+    [GaussianSplat] epoch 1/2  loss=0.5377
+    [GaussianSplat] epoch 2/2  loss=0.5372
+  → {'method': 'GaussianSplat', 'family': 'hybrid', 'params(M)': 0.036, 'train(s)': 0.13, 'infer(s)': 0.012, 'epochs': 2, 'dice': 0.0008, 'iou': 0.0004, 'boundary_f1': 0.0036, 'hd95': 17.241, 'notes': '把分割 mask 参数化为 N 个 3D Gaussian，可微渲染到体素网格。适合 blob。'}
+
+[compare_all] 19 methods trained in 51.8s
+[compare_all] wrote /mnt/e/pku_xtr/intern_project/task_A_segmentation/outputs/results.csv
+[compare_all] wrote /mnt/e/pku_xtr/intern_project/task_A_segmentation/outputs/summary.md
+[compare_all] rendering prediction grid ...

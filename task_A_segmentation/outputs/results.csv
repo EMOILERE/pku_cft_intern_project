@@ -1,0 +1,20 @@
+method,family,params(M),train(s),infer(s),epochs,dice,iou,boundary_f1,hd95,notes
+UNet3D,cnn,0.34,3.45,0.03,2,0.6531,0.4877,0.7082,12.1563,经典3D U-Net (Cicek 2016)。3层encoder-decoder + skip。
+AttentionUNet,cnn,0.341,3.46,0.028,2,0.1529,0.0829,0.159,15.1226,U-Net + attention gate on skip (Oktay 2018)。对小病灶友好。
+ResidualUNet,cnn,0.345,3.41,0.034,2,0.4595,0.2998,0.2427,18.0691,nnU-Net 风格 residual encoder-decoder。conv 内加 shortcut。
+VNet,cnn,1.775,9.1,0.046,2,0.4342,0.2778,0.5268,14.4937,V-Net (Milletari 2016)。level 内 residual，PReLU 激活。
+UNet++,cnn,0.389,6.96,0.043,2,0.7144,0.559,0.7792,12.3875,UNet++ (Zhou 2018) 嵌套 dense skip。桥接编解码语义 gap。
+MedNeXt,cnn,0.124,5.17,0.014,2,0.0,0.0,0.0,nan,ConvNeXt-in-3D + inverted bottleneck (Roy 2023)。参数少 / 表达强。
+nnU-Net,cnn,0.34,3.56,0.05,2,0.5693,0.4007,0.6579,2.1696,nnU-Net (Isensee 2020) 核心：数据自适配 + residual + deep supervision。
+TransUNet3D,transformer,0.428,3.59,0.028,2,0.5939,0.4242,0.6202,11.7705,CNN 编码 + 瓶颈 ViT + CNN 解码。局部特征做完 patch 化后跑 self-attn。
+UNETR,transformer,0.958,399.11,0.663,2,0.0,0.0,0.0,nan,纯 ViT encoder + 多层 skip；CNN decoder 融合。MONAI 主打模型。
+SwinUNETR,transformer,0.2,3.62,0.064,2,0.7047,0.5445,0.8111,12.6143,Swin 层级 encoder（window + shifted-window attention）+ CNN decoder。
+SegFormer3D,transformer,0.102,1.6,0.025,2,0.0,0.0,0.0,nan,MiT 层级 + 全 MLP decoder。SR-attention 降复杂度。
+U-Mamba,mamba,0.368,16.02,0.151,2,0.7935,0.6579,0.8754,13.0119,U-Net + 瓶颈 Bi-Mamba (Ma 2024)。线性复杂度替代 attention。
+SegMamba,mamba,0.275,7.63,0.112,2,0.6419,0.4744,0.7188,12.1158,多尺度 encoder + Tri-orientated Mamba (TOM)。3D 专属方向融合。
+Mamba-UNet,mamba,0.188,13.65,0.145,2,0.5073,0.3414,0.3493,6.107,全 Mamba 编解码骨架 (Wang 2024)，替代 conv 的建模主干。
+StarDist3D,classical,0.34,3.76,0.069,2,0.6907,0.5293,0.7744,12.672,对每个体素回归'到最近背景的距离'（简化：不含 rays）。分水岭思路的可微版。
+Cellpose3D,classical,0.34,3.77,0.066,2,0.2982,0.1755,0.3666,18.3283,回归指向实例中心的 3D 向量场（Stringer 2021）。跟踪流场合并像素。
+MedSAM-3D,prompt,0.105,3.12,0.07,2,0.0251,0.0127,0.0533,18.501,SAM 风格：ViT encoder + prompt(bbox) 通道；prompt-conditioned mask 解码。
+nnInteractive,prompt,0.34,3.91,0.04,2,0.5395,0.3709,0.3933,11.5301,点击式交互分割（Isensee 2025）。输入 image + click Gaussian channel。
+GaussianSplat,hybrid,0.036,2.85,0.061,2,0.0008,0.0004,0.0035,17.2024,把分割 mask 参数化为 N 个 3D Gaussian，可微渲染到体素网格。适合 blob。
