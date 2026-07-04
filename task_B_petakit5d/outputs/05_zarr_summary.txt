@@ -1,0 +1,5 @@
+Zarr 5D store 目录: /mnt/e/pku_xtr/intern_project/task_B_petakit5d/outputs/output.zarr
+shape: (2, 1, 47, 134, 131)
+chunks: (1, 1, 47, 64, 64)
+dtype: float32
+文件数: 19  总大小: 4.35 MB
